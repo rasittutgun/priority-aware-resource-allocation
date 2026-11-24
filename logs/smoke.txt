@@ -1,0 +1,7 @@
+Qt: Session management error: Could not open network socket
+smoke_test: 84 tiny runs
+smoke_test: runs done in 127 s
+collect_results: 84 runs -> results.csv, results_latq.mat
+make_numbers_tex: numbers.tex written
+make_figures: figures written to figures/
+SMOKE TEST PASSED

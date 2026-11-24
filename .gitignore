@@ -1,0 +1,6 @@
+# per-run result files of the sweep (large; merged into output/results.csv)
+output/runs/
+# scratch folder of the smoke test
+smoke/
+octave-workspace
+.DS_Store

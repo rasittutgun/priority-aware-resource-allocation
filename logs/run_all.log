@@ -1,0 +1,6 @@
+Sweep finished Mon Nov 23 12:26:55 AM +03 2026. Collecting results...
+Qt: Session management error: Could not open network socket
+collect_results: 548 runs -> results.csv, results_latq.mat
+make_numbers_tex: numbers.tex written
+make_figures: figures written to figures/
+ALL DONE Mon Nov 23 12:27:41 AM +03 2026

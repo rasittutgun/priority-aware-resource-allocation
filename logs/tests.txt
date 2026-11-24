@@ -1,0 +1,68 @@
+Qt: Session management error: Could not open network socket
+=== Worked example: N = 4 ULSCs, M = 11 slots, K = 7 SATs ===
+
+A) Preprocessing matches Table V (before demand reduction).   PASS
+B) Legacy allocation reproduces Table VI exactly.             PASS
+C) Submitted example: utilization 27/28 = 96.4%, Jain = 0.966
+   (manuscript Sec. V reports 99.2%; conclusion reports 0.96)
+   Free cell left: ULSC3-T10 (SAT 7315 cannot use it: already on ULSC4 at T10)
+
+           T1    T2    T3    T4    T5    T6    T7    T8    T9   T10   T11
+DLCC       BC    --   CTS    --    --    --    --    --    --    --    BC
+ULCC       --   RTS    --   RTS   RTS   RTS   RTS   RTS   RTS   RTS    --
+ULSC1      --    --    --  6498  6498  6498  6498  6498  8437  8437    --
+ULSC2      --    --    --  9641  9641  1880  1880  9641  9641  9641    --
+ULSC3      --    --    --   821   821   821   821   821  6498     .    --
+ULSC4      --    --    --  5446  5446  5446  5446  5446  7315  7315    --
+
+D) Revised algorithm (max-usable channel, spill-over, 3 passes, admission)
+   Pass   SAT    Ch   #    Slots                  
+   2      821    1    1    4
+   2      5446   2    1    5
+   2      9641   3    1    6
+   2      6498   4    1    7
+   2      1880   1    1    8
+   2      7315   2    1    9
+   2      8437   3    1    10
+   3      821    4    4    [5 6 8 9]
+   3      5446   2    4    [4 6 7 10]
+   3      9641   3    1    4
+   3      6498   1    4    [5 6 9 10]
+   3      9641   3    3    [5 7 8]
+   3      6498   4    1    4
+   3      1880   1    1    7
+   3      7315   [2 4] 2    [8 10]
+   3      8437   3    1    9
+
+   SAT    req   l     alloc expSrv admitted 
+   9641   5     1     5     2      1        
+   6498   6     1     6     5      1        
+   821    5     1     5     0      1        
+   1880   2     1     2     0      1        
+   7315   4     1     3     0      1        
+   8437   2     1     2     0      1        
+   5446   5     1     5     0      1        
+
+   Utilization 28/28 = 100.0%, Jain = 0.992, expiring served 7/7
+
+           T1    T2    T3    T4    T5    T6    T7    T8    T9   T10   T11
+DLCC       BC    --   CTS    --    --    --    --    --    --    --    BC
+ULCC       --   RTS    --   RTS   RTS   RTS   RTS   RTS   RTS   RTS    --
+ULSC1      --    --    --   821  6498  6498  1880  1880  6498  6498    --
+ULSC2      --    --    --  5446  5446  5446  5446  7315  7315  5446    --
+ULSC3      --    --    --  9641  9641  9641  9641  9641  8437  8437    --
+ULSC4      --    --    --  6498   821   821  6498   821   821  7315    --
+
+D) Revised allocation satisfies all invariants.               PASS
+U1 (R1.4) cap-then-split clamping                     PASS
+U2 (R1.5) spill-over: 7 slots with, 4 without          PASS
+U3 (R1.5) least-loaded 0 slots, max-usable 2 slots     PASS
+U4 (R1.3) admission: 3 of 10 admitted, all get l_k     PASS
+U5 (R1.3) guarantee: min alloc 2 (legacy: 0)          PASS
+U6 expiring packets served first: 7/7                  PASS
+U8 overload: class-1 gets 3/3 within-class, 0/3 global  PASS
+U7 stress: 3000 random cases, invariants hold            PASS
+   revised config: lower-bound violations in 0 of 185 cases
+   global mode: expiring not fully served in 0 of 49 cases (sum e <= C)
+
+All 8 tests passed.
