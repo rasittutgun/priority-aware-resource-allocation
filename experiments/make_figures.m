@@ -356,7 +356,10 @@ function [f, W, H, S] = new_fig(wIn, hIn, legRows, leftIn)
   f = figure('Units', 'inches', 'Position', [1 1 wIn hIn], 'Color', 'w');
   set(f, 'PaperUnits', 'inches', 'PaperSize', [wIn hIn], 'PaperPosition', [0 0 wIn hIn]);
   W = wIn; H = hIn;
-  S = struct('strip', 0.08 + 0.15 * legRows, 'left', leftIn);
+  % Legend rows are about 0.22 in tall with Octave's default fonts on macOS
+  % (0.15 in on Linux); reserve 0.23 in per row so the legend never reaches
+  % the x-axis label. The figure size stays the same; the axes get shorter.
+  S = struct('strip', 0.10 + 0.23 * legRows, 'left', leftIn);
 end
 
 function ax = panel(n, k, W, H, S)
