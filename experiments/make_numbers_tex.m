@@ -7,7 +7,7 @@ function make_numbers_tex()
 %
 %   Names: \<Metric><Scheme><Traffic>Rho<digits of 100*rho as words>
 %     Metric : Pdr, PdrOne, PdrTwo, PdrThree (percent, 1 decimal),
-%              Jain (3 decimals), LatOne, LatThree, PninetyfiveOne (ms, 0 decimals),
+%              Jain (3 decimals), LatOne, LatThree, PninetyfiveOne/Two/Three (ms, 0 decimals),
 %              Util (percent, 1 decimal)
 %     Scheme : Prop, PropLtwo, PropVone, Fcfs, Rr, Sp, Pf, Edf
 %     Traffic: Onoff (E1 main), Pois (E2)
@@ -27,6 +27,7 @@ function make_numbers_tex()
            'pdr2', 'PdrTwo', 100, '%.1f'; 'pdr3', 'PdrThree', 100, '%.1f'; ...
            'jain', 'Jain', 1, '%.3f'; 'lat1', 'LatOne', 1, '%.0f'; ...
            'lat3', 'LatThree', 1, '%.0f'; 'p95_1', 'PninetyfiveOne', 1, '%.0f'; ...
+           'p95_2', 'PninetyfiveTwo', 1, '%.0f'; 'p95_3', 'PninetyfiveThree', 1, '%.0f'; ...
            'util', 'Util', 100, '%.1f'};
   exps  = {'main', 'Onoff'; 'poisson', 'Pois'};
 

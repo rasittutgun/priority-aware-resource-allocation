@@ -48,14 +48,14 @@ Regenerate only the LaTeX numbers or the figures from an existing `output/result
 | --- | --- |
 | `setup_paths.m` | Adds `src/`, `tests/`, `experiments/` to the path and moves to this folder |
 | `run_all.sh` | One command for the full evaluation |
-| `src/alloc_proposed.m` | Revised scheduler (Algorithm 1). Every change is a `cfg` flag, so the submitted algorithm and each ablation run from the same code |
+| `src/alloc_proposed.m` | Revised scheduler (Algorithm 1). Every change is a `cfg` flag, so the global-expiring variant (GEV) and each ablation run from the same code |
 | `src/alloc_baseline.m` | FCFS-DAMA, Round-Robin, Strict Priority, Proportional Fair, EDF |
 | `src/place_slots.m` | Slot placement shared by the proposed scheme and all baselines |
 | `src/run_frames.m` | Multi-frame simulation: queues, deadlines, drops, EDF service per terminal |
 | `src/traffic_model.m` | Per-terminal class, priority, deadline and arrival rate |
 | `src/sim_params.m` | All simulation parameters with defaults (basis of Table 5) |
 | `src/metrics.m` | PDR per class, latency (mean, p95) in ms, Jain overall and per class, utilization, throughput, run time, channel switches |
-| `src/scheme_list.m` | The schedulers compared in Section 5 |
+| `src/scheme_list.m` | The schedulers compared in Section 5. The scheme named `Proposed (v1)` in `results.csv` is the global-expiring variant, labelled GEV in the paper and the figures |
 | `src/make_frame.m` | Initialized time-frequency matrix |
 | `src/check_allocation.m` | Invariants: reserved cells untouched, no double booking, half-duplex, counts |
 | `src/print_tf.m` | Prints a time-frequency matrix |

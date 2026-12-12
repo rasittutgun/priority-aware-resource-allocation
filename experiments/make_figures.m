@@ -15,7 +15,7 @@ function make_figures()
 
   names = {'Proposed', 'Proposed (lmin=2)', 'Proposed (v1)', 'FCFS-DAMA', ...
            'Round-Robin', 'Strict Priority', 'Prop. Fair', 'EDF'};
-  labels = {'Proposed (l_{min}=1)', 'Proposed (l_{min}=2)', 'Submitted (v1)', ...
+  labels = {'Proposed (ℓ_{min}=1)', 'Proposed (ℓ_{min}=2)', 'GEV', ...
             'FCFS-DAMA', 'Round-Robin', 'Strict priority', 'Prop. fair', 'EDF'};
   st = series_styles();
   failed = {};
@@ -124,7 +124,7 @@ function make_figures()
   % ---- Fig. F: number of channels ---------------------------------------------
   try
     modes = {'fixedPerChannel', 'fixedTotal'};
-    mlab  = {'Fixed capacity per ULSC (M = 40)', 'Fixed total capacity (N M = 320)'};
+    mlab  = {'Fixed capacity per ULSC (40 SM slots)', 'Fixed total capacity (N(M-4) = 320 cells)'};
     [f, W, H, S] = new_fig(7.0, 2.8, 1);
     for k = 1:2
       panel(2, k, W, H, S); hold on;
@@ -174,7 +174,7 @@ function make_figures()
             'no-admission', 'no-largest-first', 'lmin0', 'lmin2', 'lmin3'};
     vlab = {'Global expiring (p = 0)', 'Least-loaded channel', 'No spill-over', ...
             'Earliest slots', 'No admission control', 'No largest-first', ...
-            'l_{min} = 0', 'l_{min} = 2', 'l_{min} = 3'};
+            'ℓ_{min} = 0', 'ℓ_{min} = 2', 'ℓ_{min} = 3'};
     mets  = {'pdr', 'pdr1', 'pdr3', 'jain'};
     mlabs = {'\Delta PDR, all [pp]', '\Delta PDR, class 1 [pp]', '\Delta PDR, class 3 [pp]', ...
              '\Delta Jain \times 100'};
@@ -233,9 +233,12 @@ function make_figures()
     end
     if numel(fx) > 1
       plot(fx, fy, '-', 'Color', st(1).color, 'LineWidth', 1);
+      % labels alternate left/right of the points so that close points
+      % (e.g. ℓ_min = 0 and 1) do not overlap
       for i = 1:numel(fx)
-        text(fx(i), fy(i) - 0.05, fl{i}, 'FontSize', 6, 'Color', st(1).color, ...
-             'HorizontalAlignment', 'center');
+        if mod(i, 2) == 1, dx = -0.012; ha = 'right'; else, dx = 0.012; ha = 'left'; end
+        text(fx(i) + dx, fy(i) - 0.03, ['ℓ_{min}=' fl{i}], 'FontSize', 6, 'Color', st(1).color, ...
+             'HorizontalAlignment', ha);
       end
     end
     style_axes('Jain''s fairness index', 'PDR, class 1');
